@@ -1,0 +1,78 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# CyberWatch .gitignore
+# ──────────────────────────────────────────────────────────────────────────────
+
+# Environment
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.Python
+
+# Virtual environments
+venv/
+.venv/
+venv311/
+env/
+ENV/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/build/
+frontend/.next/
+
+# DuckDB databases
+*.duckdb
+*.duckdb.wal
+
+# Dataset files (large – download separately)
+data/CIC-IDS2017/
+data/archive/
+data/checkpoints/
+data/*.parquet
+data/*.csv
+
+# Trained model artifacts
+models/*.zip
+models/cyberwatch_model/
+models/*.pkl
+models/*.joblib
+
+# Logs
+*.log
+logs/*.log
+
+# Spark internals
+spark-warehouse/
+derby.log
+metastore_db/
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE configs
+.idea/
+.vscode/
+# Keep this specific settings file if present:
+# !.vscode/settings.json
+
+# Pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# mypy / ruff / linters
+.mypy_cache/
+.ruff_cache/

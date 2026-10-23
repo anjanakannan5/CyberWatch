@@ -1,0 +1,195 @@
+{
+  "logistic_regression": {
+    "accuracy": 0.8939,
+    "f1_score": 0.8556,
+    "precision": 0.8324,
+    "recall": 0.8939,
+    "roc_auc": 0.0,
+    "confusion_matrix": [
+      {
+        "labelIndex_prediction": "6.0",
+        "0.0": 0,
+        "1.0": 0,
+        "2.0": 3
+      },
+      {
+        "labelIndex_prediction": "1.0",
+        "0.0": 0,
+        "1.0": 12,
+        "2.0": 0
+      },
+      {
+        "labelIndex_prediction": "2.0",
+        "0.0": 0,
+        "1.0": 0,
+        "2.0": 19
+      },
+      {
+        "labelIndex_prediction": "5.0",
+        "0.0": 3,
+        "1.0": 0,
+        "2.0": 2
+      },
+      {
+        "labelIndex_prediction": "0.0",
+        "0.0": 146,
+        "1.0": 0,
+        "2.0": 0
+      },
+      {
+        "labelIndex_prediction": "4.0",
+        "0.0": 0,
+        "1.0": 0,
+        "2.0": 5
+      },
+      {
+        "labelIndex_prediction": "3.0",
+        "0.0": 0,
+        "1.0": 0,
+        "2.0": 8
+      }
+    ],
+    "imbalance_rationale": "In intrusion detection datasets like CIC-IDS2017, benign flows comprise 70-85% of traffic. A naive model predicting 'BENIGN' for all flows achieves 80% accuracy but detects 0% of attacks. Therefore, Precision, Recall, F1-Score, and per-class recall on minority attack classes are mandatory."
+  },
+  "random_forest": {
+    "accuracy": 0.8737,
+    "f1_score": 0.8481,
+    "precision": 0.8296,
+    "recall": 0.8737,
+    "roc_auc": 0.0,
+    "confusion_matrix": [
+      {
+        "labelIndex_prediction": "6.0",
+        "0.0": 0,
+        "1.0": 0,
+        "2.0": 2,
+        "3.0": 1,
+        "6.0": 0
+      },
+      {
+        "labelIndex_prediction": "1.0",
+        "0.0": 0,
+        "1.0": 12,
+        "2.0": 0,
+        "3.0": 0,
+        "6.0": 0
+      },
+      {
+        "labelIndex_prediction": "2.0",
+        "0.0": 0,
+        "1.0": 0,
+        "2.0": 15,
+        "3.0": 3,
+        "6.0": 1
+      },
+      {
+        "labelIndex_prediction": "5.0",
+        "0.0": 3,
+        "1.0": 0,
+        "2.0": 2,
+        "3.0": 0,
+        "6.0": 0
+      },
+      {
+        "labelIndex_prediction": "0.0",
+        "0.0": 146,
+        "1.0": 0,
+        "2.0": 0,
+        "3.0": 0,
+        "6.0": 0
+      },
+      {
+        "labelIndex_prediction": "4.0",
+        "0.0": 0,
+        "1.0": 0,
+        "2.0": 4,
+        "3.0": 0,
+        "6.0": 1
+      },
+      {
+        "labelIndex_prediction": "3.0",
+        "0.0": 0,
+        "1.0": 0,
+        "2.0": 8,
+        "3.0": 0,
+        "6.0": 0
+      }
+    ],
+    "imbalance_rationale": "In intrusion detection datasets like CIC-IDS2017, benign flows comprise 70-85% of traffic. A naive model predicting 'BENIGN' for all flows achieves 80% accuracy but detects 0% of attacks. Therefore, Precision, Recall, F1-Score, and per-class recall on minority attack classes are mandatory."
+  },
+  "model_comparison": {
+    "Logistic Regression": {
+      "model_type": "LogisticRegression (Linear Decision Boundary)",
+      "accuracy": 0.8939,
+      "f1_score": 0.8556,
+      "precision": 0.8324,
+      "recall": 0.8939,
+      "roc_auc": 0.0
+    },
+    "Random Forest": {
+      "model_type": "RandomForestClassifier (Nonlinear Ensemble)",
+      "accuracy": 0.8737,
+      "f1_score": 0.8481,
+      "precision": 0.8296,
+      "recall": 0.8737,
+      "roc_auc": 0.0
+    },
+    "recommended_model": "Logistic Regression"
+  },
+  "feature_importance": [
+    {
+      "feature": "rst_flag_count",
+      "importance": 0.3267
+    },
+    {
+      "feature": "fin_flag_count",
+      "importance": 0.2364
+    },
+    {
+      "feature": "syn_flag_count",
+      "importance": 0.2211
+    },
+    {
+      "feature": "total_fwd_packets",
+      "importance": 0.0367
+    },
+    {
+      "feature": "flow_duration",
+      "importance": 0.036
+    },
+    {
+      "feature": "total_bwd_bytes",
+      "importance": 0.0318
+    },
+    {
+      "feature": "flow_bytes_per_sec",
+      "importance": 0.0302
+    },
+    {
+      "feature": "total_bwd_packets",
+      "importance": 0.0297
+    },
+    {
+      "feature": "flow_packets_per_sec",
+      "importance": 0.0258
+    },
+    {
+      "feature": "total_fwd_bytes",
+      "importance": 0.0256
+    }
+  ],
+  "features_used": [
+    "flow_duration",
+    "total_fwd_packets",
+    "total_bwd_packets",
+    "total_fwd_bytes",
+    "total_bwd_bytes",
+    "flow_bytes_per_sec",
+    "flow_packets_per_sec",
+    "syn_flag_count",
+    "fin_flag_count",
+    "rst_flag_count"
+  ],
+  "timestamp": "2026-10-23T19:00:00Z",
+  "evaluated_samples": 198
+}

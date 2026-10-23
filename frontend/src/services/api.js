@@ -1,0 +1,37 @@
+import axios from 'axios';
+
+const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+
+const client = axios.create({
+  baseURL: API_BASE,
+  timeout: 10000,
+  headers: {
+    'Content-Type': 'application/json',
+  },
+});
+
+client.interceptors.response.use(
+  (response) => response.data,
+  (error) => {
+    const message = error.response?.data?.error || error.message || 'Request failed';
+    return Promise.reject(new Error(message));
+  }
+);
+
+export const cyberWatchApi = {
+  getHealth: () => client.get('/api/health'),
+  getOverview: () => client.get('/api/overview'),
+  getEvents: (params = {}) => client.get('/api/events', { params }),
+  getEventById: (id) => client.get(`/api/events/${id}`),
+  getAlerts: (params = {}) => client.get('/api/alerts', { params }),
+  getAttackDistribution: () => client.get('/api/analytics/attacks'),
+  getProtocolDistribution: () => client.get('/api/analytics/protocols'),
+  getWindowMetrics: (params = {}) => client.get('/api/analytics/windows', { params }),
+  getMlMetrics: () => client.get('/api/ml/metrics'),
+  getServicesStatus: () => client.get('/api/services/status'),
+  startSimulation: (payload = {}) => client.post('/api/simulation/start', payload),
+  stopSimulation: () => client.post('/api/simulation/stop'),
+  getSimulationStatus: () => client.get('/api/simulation/status'),
+};
+
+export default cyberWatchApi;

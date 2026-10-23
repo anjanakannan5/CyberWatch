@@ -1,0 +1,36 @@
+flowchart TD
+    subgraph Ingestion ["Data Ingestion Layer"]
+        A["CIC-IDS2017 Benchmark Dataset<br/>(CSV / Alternative HuggingFace)"] --> C["Python Event Producer<br/>(scripts/replay_dataset.py)"]
+        B["Synthetic Event Generator<br/>(RFC 1918 / Heuristic Distributions)"] --> C
+        C --> D["Apache Kafka Broker<br/>(Topic: cyberwatch-network-events)"]
+    end
+
+    subgraph Streaming ["Distributed Real-Time Processing (Apache Spark)"]
+        D --> E["PySpark Structured Streaming Consumer<br/>(parse_kafka_events & validation)"]
+        E --> F["Event-Time Watermark (10 min)<br/>& 5-Min Sliding Windows"]
+        F --> G["Spark SQL Aggregations<br/>(Flow Rates, Malicious %, Protocol Dist)"]
+        E --> H["Spark MLlib Model Pipeline<br/>(VectorAssembler + StandardScaler + RF)"]
+        E --> I["Heuristic Anomaly Rules<br/>(Port Scans, Packet Floods, Aggressive Hosts)"]
+    end
+
+    subgraph Storage ["Dual Persistence Storage Layer"]
+        G --> J["DuckDB Analytical Warehouse<br/>(agg_window_metrics & historical OLAP)"]
+        H --> K["Apache HBase Wide-Column Store<br/>(Table: cyberwatch:network_events)<br/>Families: net, metrics, detect"]
+        I --> K
+        H --> L["Threat Alerts Storage<br/>(DuckDB: alert_events)"]
+        I --> L
+        E -.-> M["Parquet Date Partitioned Archive<br/>(data/archive/date=YYYY-MM-DD/)"]
+        M -.-> N["Batch ETL Pipeline<br/>(scripts/run_batch_etl.py)"]
+        N -.-> J
+    end
+
+    subgraph Presentation ["Presentation & Serving Layer"]
+        K --> O["Flask REST API Server (:5000)<br/>(Service Status, Overview, Events, ML Metrics)"]
+        J --> O
+        L --> O
+        O --> P["React + Vite SOC Dashboard (:5173)<br/>(Recharts, 9 Interactive Security Views)"]
+    end
+
+    classDef primary fill:#131d36,stroke:#0ea5e9,stroke-width:2px,color:#fff;
+    classDef secondary fill:#0f172a,stroke:#8b5cf6,stroke-width:1px,color:#fff;
+    class A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P primary;
