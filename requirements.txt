@@ -11,3 +11,4 @@ pyarrow==17.0.0
 python-dotenv==1.0.1
 thriftpy2==0.4.20
 confluent-kafka==2.6.1
+waitress>=3.0.0

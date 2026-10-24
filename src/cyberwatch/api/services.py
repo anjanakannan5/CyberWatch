@@ -18,6 +18,7 @@ import json
 import logging
 import os
 import subprocess
+import threading
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -49,11 +50,12 @@ def _empty_state(message: str, instructions: str = "") -> dict:
 # ─────────────────────────────────────────────────────────────────────────────
 
 class _DuckDBClient:
-    """Thin wrapper around a DuckDB connection with lazy initialisation."""
+    """Thin wrapper around a DuckDB connection with thread-safe queries."""
 
     def __init__(self, db_path: str) -> None:
         self._db_path = Path(db_path)
         self._conn = None
+        self._lock = threading.Lock()
 
     def _connect(self):
         if self._conn is not None:
@@ -71,33 +73,40 @@ class _DuckDBClient:
             return None
 
     def query(self, sql: str, params=None) -> list[dict]:
-        conn = self._connect()
-        if conn is None:
-            return []
-        try:
-            if params:
-                result = conn.execute(sql, params)
-            else:
-                result = conn.execute(sql)
-            cols = [d[0] for d in result.description]
-            return [dict(zip(cols, row)) for row in result.fetchall()]
-        except Exception as exc:
-            logger.warning("DuckDB query error: %s", exc)
-            return []
+        with self._lock:
+            conn = self._connect()
+            if conn is None:
+                return []
+            try:
+                cursor = conn.cursor()
+                if params:
+                    result = cursor.execute(sql, params)
+                else:
+                    result = cursor.execute(sql)
+                cols = [d[0] for d in result.description]
+                rows = [dict(zip(cols, row)) for row in result.fetchall()]
+                cursor.close()
+                return rows
+            except Exception as exc:
+                logger.warning("DuckDB query error: %s", exc)
+                return []
 
     def ping(self) -> tuple[bool, str, float]:
-        t0 = time.perf_counter()
-        conn = self._connect()
-        if conn is None:
-            return False, "DuckDB import failed or connection error", 0.0
-        try:
-            conn.execute("SELECT 1").fetchone()
-            latency = (time.perf_counter() - t0) * 1000
-            db_exists = self._db_path.exists()
-            msg = f"Connected ({'db file found' if db_exists else 'in-memory fallback, db file not found'})"
-            return True, msg, round(latency, 2)
-        except Exception as exc:
-            return False, str(exc), round((time.perf_counter() - t0) * 1000, 2)
+        with self._lock:
+            t0 = time.perf_counter()
+            conn = self._connect()
+            if conn is None:
+                return False, "DuckDB import failed or connection error", 0.0
+            try:
+                cursor = conn.cursor()
+                cursor.execute("SELECT 1").fetchone()
+                cursor.close()
+                latency = (time.perf_counter() - t0) * 1000
+                db_exists = self._db_path.exists()
+                msg = f"Connected ({'db file found' if db_exists else 'in-memory fallback, db file not found'})"
+                return True, msg, round(latency, 2)
+            except Exception as exc:
+                return False, str(exc), round((time.perf_counter() - t0) * 1000, 2)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
