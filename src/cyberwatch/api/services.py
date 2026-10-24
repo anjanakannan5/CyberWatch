@@ -206,8 +206,9 @@ class SimulationManager:
 class ServiceStatus:
     """Checks connectivity of all CyberWatch backend services."""
 
-    def __init__(self, settings) -> None:
+    def __init__(self, settings, duckdb_getter=None) -> None:
         self._settings = settings
+        self._duckdb_getter = duckdb_getter
 
     def check_all(self) -> dict:
         return {
@@ -294,11 +295,12 @@ class ServiceStatus:
             return {"connected": False, "message": f"HBase error: {exc}", "latency_ms": latency}
 
     def _check_duckdb(self) -> dict:
-        from cyberwatch.config import get_settings
-        settings = get_settings()
-        client = _DuckDBClient(settings.duckdb_path)
-        ok, msg, latency = client.ping()
-        return {"connected": ok, "message": msg, "latency_ms": latency}
+        try:
+            client = self._duckdb_getter() if callable(self._duckdb_getter) else _DuckDBClient(self._settings.duckdb_path)
+            ok, msg, latency = client.ping()
+            return {"connected": ok, "message": msg, "latency_ms": latency}
+        except Exception as exc:
+            return {"connected": False, "message": f"DuckDB check error: {exc}", "latency_ms": 0.0}
 
     def _check_api(self) -> dict:
         return {
@@ -323,7 +325,7 @@ class CyberWatchService:
         self._settings = get_settings()
         self._duckdb: _DuckDBClient | None = None
         self._simulation = SimulationManager()
-        self._service_status = ServiceStatus(self._settings)
+        self._service_status = ServiceStatus(self._settings, lambda: self.duckdb)
 
     # ── lazy clients ─────────────────────────────────────────────────────────
 
