@@ -7,8 +7,9 @@ Write-Host "========================================" -ForegroundColor Cyan
 
 # 1. Start Flask API in background
 Write-Host "`n[1/2] Starting CyberWatch Flask REST API on http://localhost:5000..." -ForegroundColor Green
-$env:PYTHONPATH = "src"
-Start-Process -FilePath "python" -ArgumentList "-m", "cyberwatch.api.app", "--port", "5000" -WindowStyle Minimized
+$pyExec = if (Test-Path ".\venv311\Scripts\python.exe") { ".\venv311\Scripts\python.exe" } else { "python" }
+$env:PYTHONPATH = "src;."
+Start-Process -FilePath $pyExec -ArgumentList "-m", "cyberwatch.api.app", "--host", "127.0.0.1", "--port", "5000" -WindowStyle Normal
 
 # 2. Start React Frontend
 Write-Host "`n[2/2] Starting React + Vite Frontend on http://localhost:5173..." -ForegroundColor Green

@@ -86,7 +86,7 @@ class SyntheticEventGenerator:
             return f"{subnet}{random.randint(1, 254)}"
         return f"{random.randint(11, 190)}.{random.randint(1, 254)}.{random.randint(1, 254)}.{random.randint(1, 254)}"
 
-    def generate_event(self) -> dict[str, Any]:
+    def generate_event(self, timestamp: str | None = None) -> dict[str, Any]:
         """Generate a single realistic network flow event dictionary."""
         # Pick attack category based on profile distribution
         labels, weights, _ = zip(*self.ATTACK_PROFILES)
@@ -137,7 +137,7 @@ class SyntheticEventGenerator:
             fwd_bytes = total_fwd_packets * random.randint(50, 1000)
             bwd_bytes = total_bwd_packets * random.randint(50, 1200)
 
-        now_str = datetime.now(timezone.utc).isoformat()
+        now_str = timestamp or datetime.now(timezone.utc).isoformat()
         flow_id = str(uuid.uuid4())
 
         event: dict[str, Any] = {

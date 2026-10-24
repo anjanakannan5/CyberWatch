@@ -89,8 +89,10 @@ export default function Overview() {
   const benignPct = totalEvents > 0 ? ((benignCount / totalEvents) * 100).toFixed(1) : '0.0';
 
   // Format window timeline data
-  const rawWindows = (windowData && windowData.length > 0)
+  const rawWindows = Array.isArray(windowData)
     ? windowData
+    : Array.isArray(windowData?.data)
+    ? windowData.data
     : showPreview
     ? [
         { window_start: '14:35', total_events: 1000, malicious: 281, benign: 719 },
@@ -99,7 +101,7 @@ export default function Overview() {
       ]
     : [];
 
-  const timelineData = rawWindows.slice().reverse().map((w) => {
+  const timelineData = rawWindows.map((w) => {
     const rawTs = String(w.window_start || '');
     let timeOnly = rawTs;
     if (rawTs.includes('GMT')) {

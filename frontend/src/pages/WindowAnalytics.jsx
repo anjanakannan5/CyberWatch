@@ -17,7 +17,18 @@ import {
 
 export default function WindowAnalytics() {
   const { data: windowData, loading, refetch } = useApi(() => cyberWatchApi.getWindowMetrics(), 10000);
-  const windows = (windowData || []).slice().reverse(); // Chronological for charts
+  const rawWindows = Array.isArray(windowData) ? windowData : Array.isArray(windowData?.data) ? windowData.data : [];
+  const windows = rawWindows.map((w) => {
+    const rawTs = String(w.window_start || '');
+    let label = rawTs;
+    if (rawTs.includes('GMT')) {
+      const parts = rawTs.split(' ');
+      label = parts[4] ? parts[4].substring(0, 5) : rawTs;
+    } else if (rawTs.includes('T')) {
+      label = rawTs.split('T')[1].substring(0, 5);
+    }
+    return { ...w, window_start: label };
+  });
 
   return (
     <div>

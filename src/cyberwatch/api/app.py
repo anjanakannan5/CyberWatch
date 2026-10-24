@@ -95,7 +95,13 @@ def main():
 
     app = create_app()
     print(f"\n[CyberWatch] Flask API server starting on http://{args.host}:{args.port}")
-    app.run(host=args.host, port=args.port, debug=args.debug, use_reloader=False)
+
+    try:
+        import waitress
+        print(f"[CyberWatch] Serving with production-grade Waitress WSGI server (threads=6)")
+        waitress.serve(app, host=args.host, port=args.port, threads=6)
+    except ImportError:
+        app.run(host=args.host, port=args.port, debug=args.debug, use_reloader=False)
 
 
 if __name__ == "__main__":

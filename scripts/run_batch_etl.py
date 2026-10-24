@@ -63,7 +63,13 @@ def run_etl(source_type: str = "synthetic", source_path: str = "./data/archive",
     if source_type == "synthetic":
         print(f"Generating {max_records} synthetic network flow records...")
         generator = SyntheticEventGenerator()
-        records = [generator.generate_event() for _ in range(max_records)]
+        from datetime import datetime, timezone, timedelta
+        base_time = datetime.now(timezone.utc)
+        records = []
+        for i in range(max_records):
+            offset_sec = int((i / max(1, max_records)) * 7200)
+            t = (base_time - timedelta(seconds=7200 - offset_sec)).isoformat()
+            records.append(generator.generate_event(timestamp=t))
 
     # 2. Transform & Deduplicate
     print(f"\n[Step 2/4] Transforming and deduplicating {len(records)} events...")

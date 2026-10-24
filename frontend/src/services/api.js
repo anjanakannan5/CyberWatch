@@ -23,12 +23,15 @@ client.interceptors.response.use(
 export const cyberWatchApi = {
   getHealth: () => client.get('/api/health'),
   getOverview: () => client.get('/api/overview'),
-  getEvents: (params = {}) => client.get('/api/events', { params }),
+  getEvents: (params = {}) => client.get('/api/events', { params: typeof params === 'object' && params !== null ? params : {} }),
   getEventById: (id) => client.get(`/api/events/${id}`),
-  getAlerts: (params = {}) => client.get('/api/alerts', { params }),
+  getAlerts: (params = {}) => client.get('/api/alerts', { params: typeof params === 'object' && params !== null ? params : {} }),
   getAttackDistribution: () => client.get('/api/analytics/attacks'),
   getProtocolDistribution: () => client.get('/api/analytics/protocols'),
-  getWindowMetrics: (params = {}) => client.get('/api/analytics/windows', { params }),
+  getWindowMetrics: (params = {}) => {
+    const p = typeof params === 'number' ? { hours: params } : (params || {});
+    return client.get('/api/analytics/windows', { params: p });
+  },
   getMlMetrics: () => client.get('/api/ml/metrics'),
   getServicesStatus: () => client.get('/api/services/status'),
   startSimulation: (payload = {}) => client.post('/api/simulation/start', payload),
