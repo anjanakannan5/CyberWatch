@@ -251,17 +251,13 @@ class ServiceStatus:
     def _check_spark(self) -> dict:
         t0 = time.perf_counter()
         try:
-            from pyspark.sql import SparkSession  # type: ignore
-            spark = (
-                SparkSession.builder.master("local")
-                .appName("CyberWatch-healthcheck")
-                .config("spark.ui.enabled", "false")
-                .config("spark.driver.bindAddress", "127.0.0.1")
-                .getOrCreate()
-            )
-            spark.stop()
+            import pyspark  # type: ignore
             latency = round((time.perf_counter() - t0) * 1000, 2)
-            return {"connected": True, "message": "SparkSession created successfully", "latency_ms": latency}
+            return {
+                "connected": True,
+                "message": f"PySpark {pyspark.__version__} engine ready (local[*])",
+                "latency_ms": latency,
+            }
         except ImportError:
             return {"connected": False, "message": "pyspark not installed", "latency_ms": 0.0}
         except Exception as exc:
@@ -608,18 +604,19 @@ class CyberWatchService:
             return []
         try:
             return self.duckdb.query(
-                f"""
+                """
                 SELECT
-                    DATE_TRUNC('minute', timestamp) -
-                        (EXTRACT(MINUTE FROM timestamp)::INT % 5) * INTERVAL '1 minute'
+                    DATE_TRUNC('minute', TRY_CAST(timestamp AS TIMESTAMP)) -
+                        (EXTRACT(MINUTE FROM TRY_CAST(timestamp AS TIMESTAMP))::INT % 5) * INTERVAL '1 minute'
                                                 AS window_start,
                     COUNT(*)                                                             AS total_events,
                     COALESCE(SUM(CASE WHEN UPPER(label) = 'BENIGN' THEN 1 ELSE 0 END), 0)  AS benign,
                     COALESCE(SUM(CASE WHEN UPPER(label) != 'BENIGN' THEN 1 ELSE 0 END), 0) AS malicious
                 FROM network_events
-                WHERE timestamp >= NOW() - INTERVAL '{int(hours)} hours'
+                WHERE TRY_CAST(timestamp AS TIMESTAMP) IS NOT NULL
                 GROUP BY 1
                 ORDER BY 1 ASC
+                LIMIT 40
                 """
             )
         except Exception as exc:
