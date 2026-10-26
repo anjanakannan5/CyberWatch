@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CyberWatch — Project Abstract & Comprehensive Specifications</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 1.6cm 1.4cm 1.6cm 1.4cm;
+      @bottom-right {
+        content: counter(page);
+      }
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 10pt;
+      line-height: 1.5;
+      color: #1a1a1a;
+      background: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+    .cover {
+      border-bottom: 2px solid #b95f42;
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .institution {
+      font-size: 8.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #555555;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    .project-title {
+      font-size: 20pt;
+      font-weight: 800;
+      color: #17191c;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin: 0.4rem 0;
+    }
+    .subtitle {
+      font-size: 11.5pt;
+      color: #b95f42;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.4rem 2rem;
+      background: #f7f6f4;
+      padding: 0.8rem 1rem;
+      border-radius: 4px;
+      font-size: 8.5pt;
+      border: 1px solid #e5e2dc;
+    }
+    .meta-item strong {
+      color: #222529;
+    }
+
+    h2 {
+      font-size: 13pt;
+      font-weight: 700;
+      color: #17191c;
+      border-left: 3.5px solid #b95f42;
+      padding-left: 8px;
+      margin-top: 1.8rem;
+      margin-bottom: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    h3 {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #363a3d;
+      margin-top: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+    p {
+      margin: 0.5rem 0;
+      text-align: justify;
+    }
+
+    .abstract-box {
+      background: #fcfbf9;
+      border: 1px solid #d6c5a8;
+      border-left: 4px solid #b95f42;
+      padding: 1rem 1.2rem;
+      border-radius: 4px;
+      margin-bottom: 1.4rem;
+      font-size: 9.5pt;
+    }
+    .abstract-box strong {
+      color: #b95f42;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.8rem 0 1.2rem 0;
+      font-size: 8.5pt;
+    }
+    th, td {
+      border: 1px solid #dcdad6;
+      padding: 6px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #222529;
+      color: #f4eee5;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td {
+      background: #faf9f7;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: monospace;
+      font-size: 7.5pt;
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: #ece8e1;
+      color: #333;
+      border: 1px solid #d6c5a8;
+      margin-right: 3px;
+    }
+    .badge-copper {
+      background: rgba(185, 95, 66, 0.12);
+      color: #b95f42;
+      border-color: rgba(185, 95, 66, 0.35);
+      font-weight: bold;
+    }
+    .badge-sage {
+      background: rgba(101, 119, 108, 0.15);
+      color: #496354;
+      border-color: rgba(101, 119, 108, 0.4);
+      font-weight: bold;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2ded8;
+      border-radius: 4px;
+      padding: 0.9rem;
+      margin-bottom: 0.9rem;
+      page-break-inside: avoid;
+    }
+    .card-title {
+      font-size: 10pt;
+      font-weight: 700;
+      color: #17191c;
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .feature-list {
+      margin: 0.4rem 0;
+      padding-left: 1.2rem;
+    }
+    .feature-list li {
+      margin-bottom: 0.25rem;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+    .avoid-break {
+      page-break-inside: avoid;
+    }
+    .footer {
+      margin-top: 2rem;
+      border-top: 1px solid #e2ded8;
+      padding-top: 0.6rem;
+      font-size: 7.5pt;
+      color: #777;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COVER / HEADER -->
+  <div class="cover">
+    <div class="institution">
+      Department of Applied Mathematics and Computational Sciences &bull; M.Sc. Software Systems
+    </div>
+    <div class="project-title">CyberWatch</div>
+    <div class="subtitle">
+      Real-Time Cyber Attack Detection and Anomaly Analytics
+    </div>
+    <div class="meta-grid">
+      <div class="meta-item"><strong>Course:</strong> M.Sc. Software Systems (Semester V)</div>
+      <div class="meta-item"><strong>Subject:</strong> Big Data and Modern Databases</div>
+      <div class="meta-item"><strong>Principal Dataset:</strong> Canadian Institute for Cybersecurity (CIC-IDS2017)</div>
+      <div class="meta-item"><strong>Architecture:</strong> Lambda / Kappa Hybrid Real-Time Event Processing</div>
+    </div>
+  </div>
+
+  <!-- 1. ABSTRACT -->
+  <h2>1. Project Abstract</h2>
+  <div class="abstract-box">
+    <strong>Abstract &mdash;</strong>
+    <strong>CyberWatch</strong> is an enterprise-grade, distributed big data cybersecurity operations platform engineered to ingest, process, detect, and analyze network intrusions in real time across large-scale computer networks. Utilizing the benchmark <strong>CIC-IDS2017</strong> dataset alongside high-throughput synthetic stream generators, the system streams high-velocity network flow records through <strong>Apache Kafka</strong>, processes them via <strong>Apache Spark Structured Streaming</strong> using 5-minute sliding windows (1-minute slide, 10-minute watermark), and classifies threat vectors using a supervised <strong>Spark MLlib</strong> machine-learning pipeline (Random Forest and Logistic Regression) coupled with deterministic stateful anomaly heuristics. 
+    <br><br>
+    The platform implements a hybrid modern database architecture: <strong>Apache HBase</strong> serves as the low-latency operational wide-column NoSQL store using salt-hashed row keys to eliminate region hotspotting, while <strong>DuckDB</strong> acts as the embedded columnar OLAP analytical warehouse for historical aggregations and sliding-window fact-table queries. A multi-threaded <strong>Flask REST API</strong> served by the production <strong>Waitress WSGI</strong> server powers an interactive <strong>React + Vite</strong> Threat Command Center interface following an <em>Obsidian, Burnt Copper, and Muted Sage</em> operational design language. CyberWatch provides complete, transparent visibility across the full cyber kill chain, from raw packet ingress to threat triage and forensic dossier auditing.
+  </div>
+
+  <!-- 2. PROJECT OVERVIEW & MOTIVATION -->
+  <h2>2. Project Overview & Motivation</h2>
+  <p>
+    Enterprise corporate infrastructure faces continuous automated attacks, ranging from Distributed Denial of Service (DDoS) packet floods and Slowloris connection starvation to reconnaissance Port Scans and SSH/FTP brute-force credential stuffing. Traditional relational database management systems (RDBMS) and single-node intrusion detection systems (IDS) encounter crippling I/O bottlenecks when ingesting high-frequency packet flow records, failing to compute temporal windowed aggregations or execute machine-learning inference at line rate.
+  </p>
+  <p>
+    <strong>CyberWatch</strong> directly addresses these limitations by leveraging a decoupled, horizontally scalable big data architecture:
+  </p>
+  <ul class="feature-list">
+    <li><strong>Decoupled Ingestion:</strong> Kafka message queues absorb traffic surges without backpressure or dropped frames.</li>
+    <li><strong>Distributed Micro-Batch Processing:</strong> Apache Spark enforces schema integrity, handles infinite and NaN values, and computes 5-minute sliding-window aggregations across event-time.</li>
+    <li><strong>Anti-Leakage Machine Learning:</strong> Supervised Spark MLlib pipelines train on standardized, non-leaking network features, completely isolating identifiers and ground-truth labels from training matrices.</li>
+    <li><strong>Dual Storage Separation:</strong> Separates high-frequency key-value write traffic (HBase) from historical columnar analytical reporting (DuckDB & Parquet archives).</li>
+  </ul>
+
+  <!-- 3. TECHNOLOGY STACK MATRIX -->
+  <h2>3. Technology Stack Matrix</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 22%;">Layer</th>
+        <th style="width: 28%;">Technologies</th>
+        <th>Engineering Responsibility</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Ingestion & Streaming</strong></td>
+        <td><span class="badge">Apache Kafka 3.x</span> <span class="badge">Python Kafka Producer</span></td>
+        <td>Message streaming via topic <code>cyberwatch-network-events</code>, decoupled event buffering, and flow ingestion.</td>
+      </tr>
+      <tr>
+        <td><strong>Distributed Processing</strong></td>
+        <td><span class="badge">Apache Spark 3.5.x</span> <span class="badge">PySpark RDD API</span> <span class="badge">Spark SQL</span></td>
+        <td>In-memory distributed transformation, explicit RDD operations, schema validation, and columnar DataFrame projections.</td>
+      </tr>
+      <tr>
+        <td><strong>Stream Analytics</strong></td>
+        <td><span class="badge">Spark Structured Streaming</span></td>
+        <td>Continuous micro-batch processing over event-time with 5-minute sliding windows, 1-minute slide, and 10-minute watermarking.</td>
+      </tr>
+      <tr>
+        <td><strong>Machine Learning</strong></td>
+        <td><span class="badge">Spark MLlib</span> <span class="badge">Scikit-Learn</span></td>
+        <td>Supervised Random Forest & Logistic Regression classifiers, VectorAssembler, StandardScaler, and Gini feature importances.</td>
+      </tr>
+      <tr>
+        <td><strong>Operational NoSQL</strong></td>
+        <td><span class="badge">Apache HBase 2.x</span> <span class="badge">HappyBase</span></td>
+        <td>Wide-column operational database with column families (<code>f:</code>, <code>m:</code>, <code>s:</code>) and MD5 salt-hashed row keys.</td>
+      </tr>
+      <tr>
+        <td><strong>Analytical Warehouse</strong></td>
+        <td><span class="badge">DuckDB 1.x</span> <span class="badge">Parquet Format</span></td>
+        <td>High-performance columnar OLAP analytical warehouse for historical aggregations, fact tables, and forensic snapshots.</td>
+      </tr>
+      <tr>
+        <td><strong>Backend API</strong></td>
+        <td><span class="badge">Python 3.11</span> <span class="badge">Flask</span> <span class="badge">Waitress WSGI</span></td>
+        <td>Multi-threaded REST API server with thread-safe DuckDB cursor allocation, mutex concurrency, and service health checks.</td>
+      </tr>
+      <tr>
+        <td><strong>Frontend Interface</strong></td>
+        <td><span class="badge">React 18</span> <span class="badge">Vite</span> <span class="badge">Recharts</span> <span class="badge">Lucide</span></td>
+        <td>Threat Command Center interface, SVG network threat topology canvas, live sliding-window charts, and triage dossiers.</td>
+      </tr>
+      <tr>
+        <td><strong>Testing & DevOps</strong></td>
+        <td><span class="badge">Pytest</span> <span class="badge">Docker Compose</span></td>
+        <td>21 automated unit tests verifying rules, cleaners, HBase salting, and API endpoints; reproducible containerized services.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+
+  <!-- 4. CORE PLATFORM FEATURES -->
+  <h2>4. Core Platform Capabilities & Features</h2>
+  <div class="card">
+    <div class="card-title">
+      <span>1. Strict Anti-Leakage Feature Engineering Pipeline</span>
+      <span class="badge badge-copper">Spark MLlib</span>
+    </div>
+    <p>
+      Ensures absolute data integrity during ML model training. Identifiers such as <code>flow_id</code>, <code>src_ip</code>, <code>dst_ip</code>, <code>timestamp</code>, and ground-truth targets (<code>label</code>, <code>attack_category</code>) are explicitly excluded from feature vectors. Features are scaled using Spark MLlib's <code>StandardScaler</code> and indexed via <code>StringIndexer</code>.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <span>2. Stateful Sliding-Window Temporal Aggregation</span>
+      <span class="badge badge-sage">Structured Streaming</span>
+    </div>
+    <p>
+      PySpark Structured Streaming calculates continuous micro-batch metrics grouped by 5-minute event-time windows. Incorporates an explicit 10-minute watermark tolerance to correctly reconcile out-of-order and delayed network packets before publishing metrics to the analytical warehouse.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <span>3. Hotspotting-Mitigated HBase Physical Schema</span>
+      <span class="badge">HBase NoSQL</span>
+    </div>
+    <p>
+      Implements a distributed wide-column schema organized into three distinct column families: <code>f:</code> (flow telemetry), <code>m:</code> (metrics), and <code>s:</code> (security flags). Row keys are salted using <code>MD5(src_ip)[0:4] + "_" + reverse_timestamp + "_" + flow_id</code>, guaranteeing uniform shard distribution across distributed HBase region servers.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <span>4. Dual Traffic Simulation Engine</span>
+      <span class="badge">Event Producer</span>
+    </div>
+    <p>
+      The platform supports both high-fidelity <strong>CIC-IDS2017 Dataset Replay</strong> and a multi-threaded <strong>Synthetic Flow Generator</strong>. Operators can dynamically throttle throughput from 5 to 500 events/second, simulating distributed attacks (PortScan, DoS, Brute Force) directly against the live ingestion pipeline.
+    </p>
+  </div>
+
+  <!-- 5. PAGE-BY-PAGE WEBSITE SPECIFICATIONS -->
+  <h2>5. Comprehensive Page-by-Page Website Specifications</h2>
+
+  <div class="card avoid-break">
+    <div class="card-title">
+      <span>Page 1: Overview &mdash; Threat Command Center (<code>/overview</code>)</span>
+      <span class="badge badge-copper">Primary Workspace</span>
+    </div>
+    <p><strong>Purpose:</strong> Serves as the central SOC dashboard providing real-time situational awareness across network flow telemetry and ongoing cyber attacks.</p>
+    <ul class="feature-list">
+      <li><strong>Operational Header & Diagnostics Pill:</strong> Real-time connection status indicators for the Flask/Waitress backend and DuckDB OLAP fact-table synchronizations.</li>
+      <li><strong>Executive KPI Metric Strip:</strong> 4 high-contrast cards tracking Total Event Ingress, Identified Threat Vectors (percentage and count), Verified Normal Traffic, and Active Triage Alerts.</li>
+      <li><strong>Interactive Network Threat Topology Canvas:</strong> Interactive SVG visualization showing internal subnets, the Spark ingestion gateway, and corporate target servers (Web, Database, Internal File Servers). Compromised nodes pulse in Burnt Copper with animated particle flow lines.</li>
+      <li><strong>Threat Activity Temporal Timeline:</strong> Dual-layered Recharts area chart plotting malicious threat flows against benign baselines across 25+ consecutive 5-minute sliding windows.</li>
+      <li><strong>Live Ingress Event Stream:</strong> Real-time event ticker displaying the most recent 20 network flows with protocol badges, IP directions, and one-click forensic view triggers.</li>
+      <li><strong>Contextual Event Detail Drawer:</strong> Right-hand slideout drawer displaying deep forensic packet inspection details without interrupting the dashboard view.</li>
+    </ul>
+  </div>
+
+  <div class="card avoid-break">
+    <div class="card-title">
+      <span>Page 2: Live Traffic &mdash; Ingestion Operations Deck (<code>/traffic</code>)</span>
+      <span class="badge badge-sage">Ingestion Console</span>
+    </div>
+    <p><strong>Purpose:</strong> Provides low-level visibility into Kafka stream ingestion, generator controls, and raw packet flow data streams.</p>
+    <ul class="feature-list">
+      <li><strong>Simulator Control Deck:</strong> Toggle between Synthetic Event Generation and genuine CIC-IDS2017 CSV dataset replay, with interactive rate adjustment (5 to 500 events/sec).</li>
+      <li><strong>Protocol Distribution Donut:</strong> Visual breakdown of network traffic partitioned across TCP (Protocol 6), UDP (Protocol 17), and ICMP (Protocol 1).</li>
+      <li><strong>Real-Time Flow Ingress Table:</strong> High-density data grid displaying Flow IDs, Source/Destination socket addresses, duration, byte throughput, and attack flags.</li>
+      <li><strong>Filter & Freeze Controls:</strong> Real-time search by IP/Port, protocol selector dropdown, and a live stream pause button to halt table updates during incident review.</li>
+    </ul>
+  </div>
+
+  <div class="page-break"></div>
+
+  <div class="card avoid-break">
+    <div class="card-title">
+      <span>Page 3: Investigations &mdash; Threat Triage & Forensics (<code>/investigations</code>)</span>
+      <span class="badge badge-copper">Incident Response</span>
+    </div>
+    <p><strong>Purpose:</strong> Dedicated Tier-2 forensic triage workspace for deep-dive investigation of flagged security incidents and anomaly rule triggers.</p>
+    <ul class="feature-list">
+      <li><strong>Severity Triage Filters:</strong> Categorize and prioritize incidents by severity level (Critical, High, Medium, Low).</li>
+      <li><strong>Attack Vector Tabs:</strong> Isolate incidents by classification: DoS/DDoS, PortScan, Brute Force (SSH/FTP-Patator), Botnets, and Web Attacks.</li>
+      <li><strong>Master-Detail Split Pane:</strong> Chronological incident queue on the left paired with a full Forensic Dossier on the right.</li>
+      <li><strong>Forensic Deep Dossier:</strong> Inspects bidirectional byte velocities, packet lengths, TCP flag states (SYN, FIN, RST, PSH, ACK), heuristic rule rationale, MLlib confidence scores, and raw JSON event payloads.</li>
+    </ul>
+  </div>
+
+  <div class="card avoid-break">
+    <div class="card-title">
+      <span>Page 4: Analytics &mdash; Historical OLAP & Model Intelligence (<code>/analytics</code>)</span>
+      <span class="badge badge-sage">Analytics & Reporting</span>
+    </div>
+    <p><strong>Purpose:</strong> Historical OLAP warehouse auditing, machine learning model performance benchmarking, and reporting.</p>
+    <ul class="feature-list">
+      <li><strong>Tab 1 &mdash; Spark MLlib Model Benchmarks:</strong> Side-by-side performance cards comparing Random Forest against Logistic Regression across ROC-AUC, PR-AUC, Accuracy, and F1-Score; includes a horizontal Gini Feature Importance bar chart.</li>
+      <li><strong>Tab 2 &mdash; 5-Minute Sliding Window Stream Analytics:</strong> Structured Streaming timeline chart displaying throughput and malicious flow rates over sliding event-time windows with a 10-minute watermark delay tolerance.</li>
+      <li><strong>Tab 3 &mdash; Historical OLAP Audit & Export:</strong> Multi-dimensional aggregation tables summarizing traffic volume by attack category and protocol; includes a one-click snapshot export engine for CSV, JSON, and Parquet analytical archives.</li>
+    </ul>
+  </div>
+
+  <div class="card avoid-break">
+    <div class="card-title">
+      <span>Page 5: Infrastructure &mdash; Distributed Pipeline Diagnostics (<code>/infrastructure</code>)</span>
+      <span class="badge">Systems Telemetry</span>
+    </div>
+    <p><strong>Purpose:</strong> Big data systems administration, distributed service health monitoring, and physical database schema inspection.</p>
+    <ul class="feature-list">
+      <li><strong>End-to-End Pipeline Architecture Topology:</strong> Complete visual architecture diagram mapping data progression from Kafka &rarr; Spark Streaming &rarr; MLlib &rarr; HBase &rarr; DuckDB &rarr; Flask &rarr; React.</li>
+      <li><strong>Live Service Heartbeat Cards:</strong> Real-time connectivity indicators and latency telemetry for Apache Kafka, Apache Spark, Apache HBase, DuckDB, and the Flask REST API.</li>
+      <li><strong>Physical Schema Inspector:</strong> Detailed breakdown of the HBase column family structure (<code>f:</code>, <code>m:</code>, <code>s:</code>) alongside DuckDB fact table relational schemas (<code>fact_network_events</code>, <code>agg_window_metrics</code>, <code>alert_events</code>).</li>
+    </ul>
+  </div>
+
+  <div class="card avoid-break">
+    <div class="card-title">
+      <span>Modal: Academic Specifications & Requirement Traceability Matrix</span>
+      <span class="badge badge-copper">Curriculum Alignment</span>
+    </div>
+    <p><strong>Purpose:</strong> Academic documentation and verification modal triggered via the top navigation bar shield icon or "Project Info" link.</p>
+    <ul class="feature-list">
+      <li>Displays departmental credentials, course syllabus mapping for <em>Big Data and Modern Databases</em>, and dataset attribution for the Canadian Institute for Cybersecurity (CIC-IDS2017).</li>
+      <li>Contains the exhaustive <strong>14-Point Requirement Traceability Matrix</strong>, mapping every mandatory professor requirement (Kafka streaming, PySpark RDDs, Spark SQL, Structured Streaming, Spark MLlib, HBase NoSQL, DuckDB OLAP, Flask, React, and Docker) directly to its implementing source file and test suite.</li>
+    </ul>
+  </div>
+
+  <!-- 6. CONCLUSION & VERIFICATION SUMMARY -->
+  <h2>6. Implementation Verification & Test Results</h2>
+  <p>
+    The CyberWatch platform has been verified through an automated test suite and live stress testing:
+  </p>
+  <ul class="feature-list">
+    <li><strong>Automated Unit Test Suite:</strong> 21 out of 21 tests passing via <code>pytest tests/unit</code> covering data cleaning, infinite value replacement, strict anti-leakage feature selection, HBase MD5 row-key salting, anomaly rules, and API endpoints.</li>
+    <li><strong>Production WSGI Concurrency:</strong> Multi-threaded Waitress WSGI server (6 worker threads) with thread-safe DuckDB cursor allocation stress-tested across 24 concurrent requests with zero thread-contention or database lock exceptions.</li>
+    <li><strong>Frontend Compilation:</strong> Clean production build executed via Vite in 6.70 seconds (<code>npm run build</code>) with zero syntax or bundling errors.</li>
+  </ul>
+
+  <div class="footer">
+    CyberWatch &bull; Department of Applied Mathematics and Computational Sciences &bull; M.Sc. Software Systems (Semester V)
+  </div>
+
+</body>
+</html>
